@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="/">Inicio</a></li>
+<li class="breadcrumb-item active">Detalle</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <img src="https://image.tmdb.org/t/p/w300{{ cineando.poster_path }}" class="img-fluid">
+  </div>
+  <div class="col-md-8">
+    <h2>{{ peliculeando.title or peliculeando.name }}</h2>
+    <p><span class="text-warning">★</span> {{ peliculeando.vote_average }}</p>
+    <p><strong>Sinopsis:</strong> {{ peliculeando.overview }}</p>
+    <p><strong>Duración:</strong> {{ peliculeando.runtime }} min</p>
+    <p><strong>Fecha:</strong> {{ peliculeando.release_date }}</p>
+    <h4>Reparto principal</h4>
+    <div class="row">
+      {% for actor in reparto %}
+      <div class="col-6 col-md-4 text-center">
+        <img src="https://image.tmdb.org/t/p/w200{{ actor.profile_path }}" class="img-fluid rounded">
+        <p>{{ actor.name }}<br><small>{{ actor.character }}</small></p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

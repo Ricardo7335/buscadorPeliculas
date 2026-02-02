@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Películas Populares{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item active">Populares</li>
+{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Películas Populares</h2>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 ">
+  {% for pelicula in peliculas %}
+  <div class="col">
+    <div class="card bg-dark text-white">
+      <img src="https://image.tmdb.org/t/p/w300{{ pelicula.poster_path }}"
+           class="card-img-top"
+           alt="{{ pelicula.title or pelicula.name }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ pelicula.title or pelicula.name }}</h5>
+        <p><span class="text-warning">★</span> {{ pelicula.vote_average }}</p>
+        <p>{{ (pelicula.release_date or pelicula.first_air_date) }}</p>
+        {% if pelicula.media_type == "movie" or pelicula.release_date %}
+          <span class="badge bg-primary">Película</span>
+        {% else %}
+          <span class="badge bg-success">Serie</span>
+        {% endif %}
+      </div>
+      <div class="card-footer text-center">
+        <a href="{{ url_for('detalle', tipo='movie' if pelicula.release_date else 'tv', id=pelicula.id) }}"
+           class="btn-sm" data-bs-toggle="tooltip" title="Ver detalles">
+           Ver Detalle
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

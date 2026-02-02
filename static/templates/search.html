@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Resultados de búsqueda{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="/">Inicio</a></li>
+<li class="breadcrumb-item active">Resultados</li>
+{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Resultados para: "{{ termino }}"</h2>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4">
+  {% if resultados %}
+    {% for resultado in resultados %}
+    <div class="col">
+      <div class="card h-100 bg-dark text-white">
+        <img src="https://image.tmdb.org/t/p/w500{{ resultado.poster_path }}"
+             class="card-img-top"
+             alt="{{ resultado.title or resultado.name }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ resultado.title or resultado.name }}</h5>
+          <p><span class="text-warning"></span> {{ resultado.vote_average }}</p>
+          <p>{{ (resultado.release_date or resultado.first_air_date) }}</p>
+        </div>
+        <div class="card-footer text-center">
+          <a href="{{ url_for('detalle', tipo='movie' if resultado.release_date else 'tv', id=resultado.id) }}"
+             class="btn btn-sm btn-danger"> Ver Detalle</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p>No se encontraron resultados para tu busqueda.</p>
+  {% endif %}
+</div>
+<nav aria-label="Page navigation" class="mt-4">
+  <ul class="pagination justify-content-center">
+    {% if pagina > 1 %}
+      <li class="page-item"><a class="page-link" href="?query={{ termino }}&page={{ pagina-1 }}">Anterior</a></li>
+    {% endif %}
+    <li class="page-item"><a class="page-link" href="?query={{ termino }}&page={{ pagina+1 }}">Siguiente</a></li>
+  </ul>
+</nav>
+{% endblock %}
